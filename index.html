@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura Geopolítica Precisa del Ecuador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            padding: 30px;
+            min-height: 700px;
+        }
+
+        .map-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .map-title {
+            font-size: 1.5em;
+            color: #2E7D32;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .ecuador-map {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+        }
+
+        .province {
+            fill: #4CAF50;
+            stroke: #2E7D32;
+            stroke-width: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .province:hover {
+            fill: #FFC107;
+            stroke: #F57F17;
+            stroke-width: 2;
+            opacity: 1;
+            filter: drop-shadow(0 4px 12px rgba(255, 193, 7, 0.4));
+        }
+
+        .province.selected {
+            fill: #FF5722;
+            stroke: #D84315;
+            stroke-width: 3;
+            opacity: 1;
+            animation: pulse 2s infinite;
+        }
+
+        .province.search-highlight {
+            fill: #E91E63;
+            stroke: #AD1457;
+            stroke-width: 2;
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .info-panel {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            max-height: 650px;
+        }
+
+        .info-content h2 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .province-flag {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(to bottom, #FFD700, #FF4444, #4444FF);
+            border: 1px solid #333;
+            border-radius: 3px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(255,255,255,0.95);
+            transform: translateX(5px);
+        }
+
+        .info-item strong {
+            color: #2E7D32;
+            display: inline-block;
+            min-width: 140px;
+            font-weight: 600;
+        }
+
+        .info-item .emoji {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        .default-message {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 100px;
+        }
+
+        .default-message h2 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+            border: none;
+            padding: 0;
+        }
+
+        .legend {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            border: 2px solid #4CAF50;
+        }
+
+        .legend h3 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .legend-color {
+            width: 25px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 12px;
+            border: 1px solid #333;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #4CAF50;
+        }
+
+        .stat-card .number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .region-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .region-costa {
+            background: #FFE082;
+            color: #F57F17;
+        }
+
+        .region-sierra {
+            background: #C8E6C9;
+            color: #2E7D32;
+        }
+
+        .region-oriente {
+            background: #FFCCBC;
+            color: #BF360C;
+        }
+
+        .region-insular {
+            background: #B3E5FC;
+            color: #0277BD;
+        }
+
+        .coordinates-display {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: #2E7D32;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Estructura Geopolítica del Ecuador</h1>
+            <p>Mapa interactivo con coordenadas precisas - Haz clic en cualquier provincia</p>
+        </div>
+
+        <div class="main-content">
+            <div class="map-container">
+                <h3 class="map-title">República del Ecuador - División Política</h3>
+                
+                <input type="text" class="search-box" id="searchBox" placeholder="Buscar provincia... (ej: Pichincha, Guayas)">
+                
+                <svg class="ecuador-map" viewBox="0 0 650 520" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="oceanPattern" patternUnits="userSpaceOnUse" width="20" height="20">
+                            <rect width="20" height="20" fill="#e6f3ff"/>
+                            <circle cx="5" cy="5" r="1" fill="#b3d9ff" opacity="0.3"/>
+                            <circle cx="15" cy="15" r="1" fill="#b3d9ff" opacity="0.3"/>
+                        </pattern>
+                        
+                        <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/>
+                        </filter>
+                    </defs>
+                    
+                    <rect width="100%" height="100%" fill="url(#oceanPattern)"/>
+                    
+                    <text x="325" y="30" font-size="20" fill="#2E7D32" text-anchor="middle" font-weight="bold">REPÚBLICA DEL ECUADOR</text>
+                    
+                    <g id="provincesGroup"></g>
+                    
+                    <g transform="translate(560, 60)">
+                        <circle cx="0" cy="0" r="25" fill="white" stroke="#2E7D32" stroke-width="2"/>
+                        <polygon points="0,-15 -5,10 0,5 5,10" fill="#FF5722"/>
+                        <text x="0" y="-30" font-size="8" text-anchor="middle" fill="#2E7D32" font-weight="bold">N</text>
+                    </g>
+                </svg>
+
+                <div class="legend">
+                    <h3>Leyenda y Regiones</h3>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #4CAF50;"></div>
+                        <span>Provincia (Normal)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #FFC107;"></div>
+                        <span>Al pasar el mouse</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #FF5722;"></div>
+                        <span>Provincia seleccionada</span>
+                    </div>
+                    <br>
+                    <div class="legend-item">
+                        <span class="region-badge region-costa">Costa</span>
+                        <span class="region-badge region-sierra">Sierra</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="region-badge region-oriente">Oriente</span>
+                        <span class="region-badge region-insular">Insular</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-content" id="provinceInfo">
+                    <div class="default-message">
+                        <h2>Información Geopolítica</h2>
+                        <p>Selecciona una provincia en el mapa para ver su información detallada</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="number">24</div>
+                                <div class="label">Provincias</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number">221</div>
+                                <div class="label">Cantones</div>
+                            </div>
+                        </div>
+                        
+                        <p style="margin-top: 20px; font-size: 14px;">
+                            El Ecuador está dividido en 24 provincias distribuidas en 4 regiones naturales: 
+                            Costa, Sierra, Oriente y Galápagos (Insular).
+                        </p>
+                        
+                        <p style="margin-top: 15px; font-size: 13px; color: #666;">
+                            Este mapa utiliza coordenadas precisas digitalizadas para mayor exactitud geográfica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // Datos de las provincias con las coordenadas del JSON
+        const provincesCoordinates = {
+            "Galápagos": [
+                { "x": 24, "y": 137 },
+                { "x": 33, "y": 143 },
+                { "x": 37, "y": 157 },
+                { "x": 29, "y": 153 },
+                { "x": 21, "y": 159 },
+                { "x": 30, "y": 173 },
+                { "x": 39, "y": 167 },
+                { "x": 40, "y": 160 },
+                { "x": 51, "y": 172 },
+                { "x": 30, "y": 189 },
+                { "x": 53, "y": 202 },
+                { "x": 77, "y": 189 },
+                { "x": 72, "y": 174 },
+                { "x": 64, "y": 165 },
+                { "x": 50, "y": 149 },
+                { "x": 52, "y": 139 },
+                { "x": 37, "y": 124 }
+            ],
+            "Esmeraldas": [
+                { "x": 260, "y": 90 },
+                { "x": 252, "y": 50 },
+                { "x": 350, "y": 3 },
+                { "x": 373, "y": 19 },
+                { "x": 381, "y": 67 },
+                { "x": 358, "y": 81 },
+                { "x": 314, "y": 85 },
+                { "x": 310, "y": 105 },
+                { "x": 281, "y": 96 },
+                { "x": 284, "y": 84 },
+                { "x": 272, "y": 76 }
+            ],
+            "Carchi": [
+                { "x": 375, "y": 23 },
+                { "x": 387, "y": 17 },
+                { "x": 390, "y": 30 },
+                { "x": 420, "y": 47 },
+                { "x": 434, "y": 43 },
+                { "x": 441, "y": 59 },
+                { "x": 422, "y": 81 },
+                { "x": 377, "y": 43 }
+            ],
+            "Imbabura": [
+                { "x": 422, "y": 84 },
+                { "x": 411, "y": 96 },
+                { "x": 330, "y": 84 },
+                { "x": 362, "y": 82 },
+                { "x": 382, "y": 63 },
+                { "x": 378, "y": 44 }
+            ],
+            "Sucumbíos": [
+                { "x": 414, "y": 99 },
+                { "x": 422, "y": 81 },
+                { "x": 445, "y": 60 },
+                { "x": 462, "y": 80 },
+                { "x": 521, "y": 90 },
+                { "x": 531, "y": 79 },
+                { "x": 585, "y": 106 },
+                { "x": 615, "y": 116 },
+                { "x": 594, "y": 122 },
+                { "x": 618, "y": 151 },
+                { "x": 618, "y": 156 },
+                { "x": 565, "y": 141 },
+                { "x": 524, "y": 147 },
+                { "x": 487, "y": 110 },
+                { "x": 460, "y": 115 }
+            ],
+            "Pichincha": [
+                { "x": 311, "y": 107 },
+                { "x": 316, "y": 85 },
+                { "x": 331, "y": 82 },
+                { "x": 399, "y": 96 },
+                { "x": 415, "y": 97 },
+                { "x": 422, "y": 108 },
+                { "x": 393, "y": 119 },
+                { "x": 380, "y": 163 },
+                { "x": 334, "y": 137 },
+                { "x": 351, "y": 125 }
+            ],
+            "Santo Domingo de los Tsáchilas": [
+                { "x": 282, "y": 96 },
+                { "x": 287, "y": 118 },
+                { "x": 306, "y": 127 },
+                { "x": 298, "y": 147 },
+                { "x": 309, "y": 148 },
+                { "x": 310, "y": 157 },
+                { "x": 323, "y": 152 },
+                { "x": 331, "y": 154 },
+                { "x": 335, "y": 142 },
+                { "x": 333, "y": 136 },
+                { "x": 347, "y": 126 },
+                { "x": 308, "y": 104 }
+            ],
+            "Manabí": [
+                { "x": 258, "y": 91 },
+                { "x": 270, "y": 78 },
+                { "x": 282, "y": 83 },
+                { "x": 282, "y": 95 },
+                { "x": 287, "y": 121 },
+                { "x": 303, "y": 125 },
+                { "x": 295, "y": 149 },
+                { "x": 287, "y": 175 },
+                { "x": 221, "y": 252 },
+                { "x": 213, "y": 234 },
+                { "x": 195, "y": 230 },
+                { "x": 203, "y": 208 },
+                { "x": 191, "y": 189 },
+                { "x": 198, "y": 180 },
+                { "x": 211, "y": 181 },
+                { "x": 227, "y": 151 },
+                { "x": 221, "y": 142 }
+            ],
+            "Santa Elena": [
+                { "x": 198, "y": 230 },
+                { "x": 205, "y": 263 },
+                { "x": 187, "y": 275 },
+                { "x": 219, "y": 299 },
+                { "x": 237, "y": 282 },
+                { "x": 242, "y": 267 },
+                { "x": 222, "y": 252 },
+                { "x": 213, "y": 235 }
+            ],
+            "Guayas": [
+                { "x": 288, "y": 175 },
+                { "x": 296, "y": 175 },
+                { "x": 292, "y": 187 },
+                { "x": 270, "y": 218 },
+                { "x": 283, "y": 253 },
+                { "x": 239, "y": 311 },
+                { "x": 220, "y": 300 },
+                { "x": 238, "y": 281 },
+                { "x": 243, "y": 265 },
+                { "x": 225, "y": 249 }
+            ],
+            "Los Ríos": [
+                { "x": 287, "y": 172 },
+                { "x": 299, "y": 150 },
+                { "x": 305, "y": 149 },
+                { "x": 327, "y": 156 },
+                { "x": 308, "y": 196 },
+                { "x": 318, "y": 266 },
+                { "x": 283, "y": 253 },
+                { "x": 272, "y": 219 },
+                { "x": 294, "y": 186 },
+                { "x": 297, "y": 172 }
+            ],
+            "Cotopaxi": [
+                { "x": 337, "y": 141 },
+                { "x": 333, "y": 154 },
+                { "x": 309, "y": 193 },
+                { "x": 314, "y": 199 },
+                { "x": 377, "y": 185 },
+                { "x": 381, "y": 164 }
+            ],
+            "Napo": [
+                { "x": 379, "y": 164 },
+                { "x": 393, "y": 119 },
+                { "x": 425, "y": 106 },
+                { "x": 464, "y": 116 },
+                { "x": 436, "y": 148 },
+                { "x": 440, "y": 178 },
+                { "x": 470, "y": 163 },
+                { "x": 477, "y": 189 },
+                { "x": 418, "y": 204 },
+                { "x": 382, "y": 197 },
+                { "x": 376, "y": 183 }
+            ],
+            "Orellana": [
+                { "x": 438, "y": 149 },
+                { "x": 462, "y": 113 },
+                { "x": 484, "y": 110 },
+                { "x": 523, "y": 148 },
+                { "x": 563, "y": 142 },
+                { "x": 617, "y": 155 },
+                { "x": 621, "y": 184 },
+                { "x": 606, "y": 180 },
+                { "x": 593, "y": 225 },
+                { "x": 517, "y": 194 },
+                { "x": 478, "y": 190 },
+                { "x": 470, "y": 159 },
+                { "x": 442, "y": 175 }
+            ],
+            "Bolívar": [
+                { "x": 311, "y": 200 },
+                { "x": 346, "y": 195 },
+                { "x": 338, "y": 206 },
+                { "x": 336, "y": 212 },
+                { "x": 343, "y": 218 },
+                { "x": 342, "y": 240 },
+                { "x": 332, "y": 245 },
+                { "x": 327, "y": 272 },
+                { "x": 318, "y": 266 }
+            ],
+            "Tungurahua": [
+                { "x": 347, "y": 194 },
+                { "x": 342, "y": 203 },
+                { "x": 338, "y": 210 },
+                { "x": 345, "y": 220 },
+                { "x": 380, "y": 224 },
+                { "x": 401, "y": 216 },
+                { "x": 384, "y": 199 },
+                { "x": 379, "y": 184 }
+            ],
+            "Pastaza": [
+                { "x": 384, "y": 200 },
+                { "x": 416, "y": 203 },
+                { "x": 479, "y": 188 },
+                { "x": 593, "y": 227 },
+                { "x": 502, "y": 305 },
+                { "x": 401, "y": 217 }
+            ],
+            "Chimborazo": [
+                { "x": 344, "y": 219 },
+                { "x": 386, "y": 224 },
+                { "x": 371, "y": 305 },
+                { "x": 325, "y": 275 },
+                { "x": 332, "y": 249 },
+                { "x": 341, "y": 239 }
+            ],
+            "El Oro": [
+                { "x": 282, "y": 254 },
+                { "x": 327, "y": 275 },
+                { "x": 297, "y": 294 },
+                { "x": 307, "y": 300 },
+                { "x": 277, "y": 342 },
+                { "x": 302, "y": 358 },
+                { "x": 306, "y": 395 },
+                { "x": 248, "y": 401 },
+                { "x": 239, "y": 363 },
+                { "x": 271, "y": 338 },
+                { "x": 276, "y": 304 },
+                { "x": 271, "y": 290 },
+                { "x": 265, "y": 320 },
+                { "x": 248, "y": 337 },
+                { "x": 240, "y": 339 },
+                { "x": 244, "y": 315 },
+                { "x": 256, "y": 312 },
+                { "x": 255, "y": 293 }
+            ],
+            "Cañar": [
+                { "x": 301, "y": 295 },
+                { "x": 324, "y": 272 },
+                { "x": 367, "y": 306 },
+                { "x": 340, "y": 324 },
+                { "x": 309, "y": 301 }
+            ],
+            "Morona Santiago": [
+                { "x": 371, "y": 306 },
+                { "x": 383, "y": 223 },
+                { "x": 400, "y": 216 },
+                { "x": 504, "y": 306 },
+                { "x": 419, "y": 334 },
+                { "x": 394, "y": 365 },
+                { "x": 384, "y": 364 },
+                { "x": 377, "y": 396 },
+                { "x": 357, "y": 394 },
+                { "x": 337, "y": 359 },
+                { "x": 357, "y": 338 }
+            ],
+            "Azuay": [
+                { "x": 280, "y": 340 },
+                { "x": 310, "y": 304 },
+                { "x": 341, "y": 324 },
+                { "x": 368, "y": 305 },
+                { "x": 335, "y": 360 },
+                { "x": 326, "y": 385 },
+                { "x": 302, "y": 357 }
+            ],
+            "Loja": [
+                { "x": 244, "y": 400 },
+                { "x": 308, "y": 396 },
+                { "x": 303, "y": 357 },
+                { "x": 326, "y": 384 },
+                { "x": 325, "y": 433 },
+                { "x": 301, "y": 466 },
+                { "x": 284, "y": 443 },
+                { "x": 270, "y": 444 },
+                { "x": 245, "y": 428 },
+                { "x": 230, "y": 445 },
+                { "x": 220, "y": 433 },
+                { "x": 235, "y": 422 },
+                { "x": 223, "y": 421 },
+                { "x": 225, "y": 407 },
+                { "x": 236, "y": 412 }
+            ],
+            "Zamora Chinchipe": [
+                { "x": 329, "y": 387 },
+                { "x": 336, "y": 360 },
+                { "x": 356, "y": 390 },
+                { "x": 381, "y": 394 },
+                { "x": 362, "y": 449 },
+                { "x": 334, "y": 484 },
+                { "x": 310, "y": 488 },
+                { "x": 302, "y": 468 },
+                { "x": 326, "y": 431 }
+            ]
+        };
+
+        const provincesData = {
+            "Galápagos": {
+                name: "Galápagos",
+                capital: "Puerto Baquerizo Moreno",
+                region: "Insular",
+                area: "8.010 km²",
+                population: "33.042 hab.",
+                cantones: 3,
+                parroquias: 6,
+                created: "18 de febrero de 1973",
+                economy: "Turismo ecológico, pesca controlada, investigación científica",
+                airports: "Aeropuerto Seymour (Baltra), Aeropuerto San Cristóbal",
+                ports: "Puertos de Puerto Ayora y Puerto Baquerizo Moreno",
+                universities: "Universidad San Francisco de Quito (extensión)",
+                climate: "Tropical seco oceánico"
+            },
+            "Esmeraldas": {
+                name: "Esmeraldas",
+                capital: "Esmeraldas",
+                region: "Costa",
+                area: "15.216 km²",
+                population: "553.900 hab.",
+                cantones: 7,
+                parroquias: 61,
+                created: "25 de junio de 1824",
+                economy: "Petróleo, palma africana, camarón, turismo, industria",
+                airports: "Aeropuerto Coronel Carlos Concha Torres",
+                ports: "Puerto de Esmeraldas (principal puerto petrolero del país)",
+                universities: "Universidad Técnica Luis Vargas Torres, PUCE Esmeraldas",
+                climate: "Tropical húmedo"
+            },
+            "Carchi": {
+                name: "Carchi",
+                capital: "Tulcán",
+                region: "Sierra",
+                area: "3.699 km²",
+                population: "186.869 hab.",
+                cantones: 6,
+                parroquias: 27,
+                created: "19 de noviembre de 1880",
+                economy: "Agricultura (papa, cebada), ganadería, comercio fronterizo",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "UPEC (Universidad Politécnica Estatal del Carchi)",
+                climate: "Templado andino, páramo"
+            },
+            "Imbabura": {
+                name: "Imbabura",
+                capital: "Ibarra",
+                region: "Sierra",
+                area: "4.599 km²",
+                population: "476.257 hab.",
+                cantones: 6,
+                parroquias: 36,
+                created: "25 de junio de 1824",
+                economy: "Turismo, textiles, artesanías, flores, agroindustria",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "Universidad Técnica del Norte (UTN)",
+                climate: "Templado andino ecuatorial"
+            },
+            "Sucumbíos": {
+                name: "Sucumbíos",
+                capital: "Nueva Loja (Lago Agrio)",
+                region: "Oriente",
+                area: "18.008 km²",
+                population: "230.503 hab.",
+                cantones: 7,
+                parroquias: 30,
+                created: "13 de febrero de 1989",
+                economy: "Petróleo, agricultura, ganadería, turismo ecológico",
+                airports: "Aeropuerto Nueva Loja",
+                ports: "Puertos fluviales en el río San Miguel y Putumayo",
+                universities: "Universidad Estatal Amazónica (UEA) sede",
+                climate: "Tropical húmedo amazónico"
+            },
+            "Pichincha": {
+                name: "Pichincha",
+                capital: "Quito",
+                region: "Sierra",
+                area: "9.692 km²",
+                population: "3.228.233 hab.",
+                cantones: 8,
+                parroquias: 65,
+                created: "25 de junio de 1824",
+                economy: "Servicios, industria, turismo, flores, sector financiero",
+                airports: "Aeropuerto Internacional Mariscal Sucre",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "PUCE, EPN, UCE, USFQ, UTE, UDLA, FLACSO, entre otras",
+                climate: "Templado andino ecuatorial"
+            },
+            "Santo Domingo de los Tsáchilas": {
+                name: "Santo Domingo de los Tsáchilas",
+                capital: "Santo Domingo",
+                region: "Costa",
+                area: "3.857 km²",
+                population: "458.580 hab.",
+                cantones: 1,
+                parroquias: 7,
+                created: "6 de noviembre de 2007",
+                economy: "Agricultura, ganadería, agroindustria, comercio",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "No tiene puertos marítimos",
+                universities: "Universidad Tecnológica Equinoccial (sede)",
+                climate: "Tropical húmedo"
+            },
+            "Manabí": {
+                name: "Manabí",
+                capital: "Portoviejo",
+                region: "Costa",
+                area: "18.940 km²",
+                population: "1.562.079 hab.",
+                cantones: 22,
+                parroquias: 91,
+                created: "25 de junio de 1824",
+                economy: "Pesca, turismo, agricultura, petróleo, industria atunera",
+                airports: "Aeropuerto Eloy Alfaro (Manta)",
+                ports: "Puerto de Manta (principal puerto pesquero del país)",
+                universities: "Universidad Laica Eloy Alfaro de Manabí (ULEAM)",
+                climate: "Tropical seco y tropical húmedo"
+            },
+            "Santa Elena": {
+                name: "Santa Elena",
+                capital: "Santa Elena",
+                region: "Costa",
+                area: "3.763 km²",
+                population: "401.178 hab.",
+                cantones: 3,
+                parroquias: 12,
+                created: "7 de noviembre de 2007",
+                economy: "Pesca, turismo, petróleo, sal, industria",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "Terminal Portuario de La Libertad",
+                universities: "Universidad Península de Santa Elena (UPSE)",
+                climate: "Tropical seco"
+            },
+            "Guayas": {
+                name: "Guayas",
+                capital: "Guayaquil",
+                region: "Costa",
+                area: "15.927 km²",
+                population: "4.387.434 hab.",
+                cantones: 25,
+                parroquias: 74,
+                created: "25 de junio de 1824",
+                economy: "Puerto, industria, comercio, exportaciones, banca",
+                airports: "Aeropuerto Internacional José Joaquín de Olmedo",
+                ports: "Puerto Marítimo de Guayaquil (principal puerto del país)",
+                universities: "Universidad de Guayaquil, ESPOL, UCSG, UEES, entre otras",
+                climate: "Tropical seco y húmedo"
+            },
+            "Los Ríos": {
+                name: "Los Ríos",
+                capital: "Babahoyo",
+                region: "Costa",
+                area: "6.254 km²",
+                population: "921.763 hab.",
+                cantones: 13,
+                parroquias: 50,
+                created: "6 de octubre de 1860",
+                economy: "Agricultura (arroz, banano, cacao), ganadería",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "Puertos fluviales en río Guayas",
+                universities: "Universidad Tecnica Estatal de Quevedo",
+                climate: "Tropical húmedo"
+            },
+            "Cotopaxi": {
+                name: "Cotopaxi",
+                capital: "Latacunga",
+                region: "Sierra",
+                area: "6.108 km²",
+                population: "488.716 hab.",
+                cantones: 7,
+                parroquias: 33,
+                created: "1 de abril de 1851",
+                economy: "Agricultura, ganadería, flores, turismo, industria",
+                airports: "Base Aérea Cotopaxi",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "Universidad Técnica de Cotopaxi (UTC)",
+                climate: "Templado andino"
+            },
+            "Napo": {
+                name: "Napo",
+                capital: "Tena",
+                region: "Oriente",
+                area: "12.476 km²",
+                population: "133.705 hab.",
+                cantones: 5,
+                parroquias: 24,
+                created: "10 de febrero de 1959",
+                economy: "Turismo ecológico, petróleo, agricultura, artesanías",
+                airports: "Aeropuerto Jumandy (Tena)",
+                ports: "Puertos fluviales en río Napo",
+                universities: "Universidad Estatal Amazónica (UEA) sede",
+                climate: "Tropical húmedo amazónico"
+            },
+            "Orellana": {
+                name: "Orellana",
+                capital: "Francisco de Orellana (El Coca)",
+                region: "Oriente",
+                area: "20.773 km²",
+                population: "161.338 hab.",
+                cantones: 4,
+                parroquias: 30,
+                created: "30 de julio de 1998",
+                economy: "Petróleo, turismo ecológico, agricultura, pesca",
+                airports: "Aeropuerto Francisco de Orellana",
+                ports: "Puertos fluviales en ríos Napo y Aguarico",
+                universities: "Universidad Estatal Amazónica (UEA)",
+                climate: "Tropical húmedo amazónico"
+            },
+            "Bolívar": {
+                name: "Bolívar",
+                capital: "Guaranda",
+                region: "Sierra",
+                area: "3.945 km²",
+                population: "209.933 hab.",
+                cantones: 7,
+                parroquias: 28,
+                created: "23 de abril de 1884",
+                economy: "Agricultura, ganadería, turismo rural, artesanías",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "Universidad Estatal de Bolívar (UEB)",
+                climate: "Templado andino"
+            },
+            "Tungurahua": {
+                name: "Tungurahua",
+                capital: "Ambato",
+                region: "Sierra",
+                area: "3.334 km²",
+                population: "590.600 hab.",
+                cantones: 9,
+                parroquias: 44,
+                created: "25 de junio de 1824",
+                economy: "Industria textil, cuero, agricultura, turismo, flores",
+                airports: "Aeropuerto Chachoán",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "Universidad Técnica de Ambato (UTA), PUCESA",
+                climate: "Templado andino"
+            },
+            "Pastaza": {
+                name: "Pastaza",
+                capital: "Puyo",
+                region: "Oriente",
+                area: "29.641 km²",
+                population: "114.202 hab.",
+                cantones: 4,
+                parroquias: 17,
+                created: "10 de noviembre de 1959",
+                economy: "Turismo ecológico, agricultura, ganadería, artesanías",
+                airports: "Aeropuerto Río Amazonas (Puyo)",
+                ports: "Puertos fluviales en río Pastaza",
+                universities: "Universidad Estatal Amazónica (UEA) sede",
+                climate: "Tropical húmedo amazónico"
+            },
+            "Chimborazo": {
+                name: "Chimborazo",
+                capital: "Riobamba",
+                region: "Sierra",
+                area: "5.999 km²",
+                population: "524.004 hab.",
+                cantones: 10,
+                parroquias: 61,
+                created: "25 de junio de 1824",
+                economy: "Agricultura, ganadería, turismo, industria textil",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "UNACH (Universidad Nacional de Chimborazo), ESPOCH",
+                climate: "Templado andino"
+            },
+            "El Oro": {
+                name: "El Oro",
+                capital: "Machala",
+                region: "Costa",
+                area: "5.817 km²",
+                population: "715.751 hab.",
+                cantones: 14,
+                parroquias: 48,
+                created: "23 de abril de 1884",
+                economy: "Banano, camarón, cacao, minería, industria",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "Puerto Bolívar",
+                universities: "Universidad Técnica de Machala (UTMACH)",
+                climate: "Tropical seco"
+            },
+            "Cañar": {
+                name: "Cañar",
+                capital: "Azogues",
+                region: "Sierra",
+                area: "3.146 km²",
+                population: "281.396 hab.",
+                cantones: 7,
+                parroquias: 28,
+                created: "25 de junio de 1824",
+                economy: "Agricultura, ganadería, minería, turismo arqueológico",
+                airports: "No tiene aeropuerto comercial principal",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "Universidad Católica de Cuenca (sede)",
+                climate: "Templado andino"
+            },
+            "Morona Santiago": {
+                name: "Morona Santiago",
+                capital: "Macas",
+                region: "Oriente",
+                area: "23.875 km²",
+                population: "196.535 hab.",
+                cantones: 12,
+                parroquias: 65,
+                created: "13 de febrero de 1953",
+                economy: "Minería, turismo ecológico, agricultura, ganadería",
+                airports: "Aeropuerto Mayor General Villamil (Macas)",
+                ports: "Puertos fluviales en río Santiago",
+                universities: "Universidad Católica de Cuenca (sede)",
+                climate: "Tropical húmedo amazónico"
+            },
+            "Azuay": {
+                name: "Azuay",
+                capital: "Cuenca",
+                region: "Sierra",
+                area: "8.309 km²",
+                population: "881.394 hab.",
+                cantones: 15,
+                parroquias: 61,
+                created: "25 de junio de 1824",
+                economy: "Turismo, artesanías, industria, agricultura, minería",
+                airports: "Aeropuerto Mariscal Lamar (Cuenca)",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "Universidad de Cuenca, Universidad del Azuay, UCACUE",
+                climate: "Templado andino"
+            },
+            "Loja": {
+                name: "Loja",
+                capital: "Loja",
+                region: "Sierra",
+                area: "10.790 km²",
+                population: "521.154 hab.",
+                cantones: 16,
+                parroquias: 78,
+                created: "25 de junio de 1824",
+                economy: "Agricultura, minería, turismo, ganadería",
+                airports: "Aeropuerto Ciudad de Catamayo",
+                ports: "No aplica (provincia sin costa marítima)",
+                universities: "Universidad Nacional de Loja (UNL), UTPL",
+                climate: "Templado andino y subtropical"
+            },
+            "Zamora Chinchipe": {
+                name: "Zamora Chinchipe",
+                capital: "Zamora",
+                region: "Oriente",
+                area: "10.556 km²",
+                population: "120.416 hab.",
+                cantones: 9,
+                parroquias: 28,
+                created: "10 de noviembre de 1953",
+                economy: "Minería (oro, cobre), turismo ecológico, agricultura",
+                airports: "Aeropuerto de Zamora",
+                ports: "Puertos fluviales en río Zamora",
+                universities: "Universidad Nacional de Loja (sede)",
+                climate: "Tropical húmedo amazónico"
+            }
+        };
+
+        let selectedProvince = null;
+        const provincesGroup = document.getElementById('provincesGroup');
+        const tooltip = document.getElementById('tooltip');
+        const searchBox = document.getElementById('searchBox');
+
+        window.addEventListener('load', function() {
+            createProvinces();
+            setupEventListeners();
+            addEntranceAnimation();
+        });
+
+        function createProvinces() {
+            Object.keys(provincesCoordinates).forEach(provinceName => {
+                const points = provincesCoordinates[provinceName];
+                const pathData = createPathFromPoints(points);
+                
+                const provinceElement = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                provinceElement.setAttribute('class', 'province');
+                provinceElement.setAttribute('d', pathData);
+                provinceElement.setAttribute('data-province', provinceName);
+                provinceElement.setAttribute('filter', 'url(#shadow)');
+                
+                // Eventos del mouse
+                provinceElement.addEventListener('click', () => selectProvince(provinceName));
+                provinceElement.addEventListener('mouseenter', (e) => showTooltip(e, provinceName));
+                provinceElement.addEventListener('mouseleave', hideTooltip);
+                provinceElement.addEventListener('mousemove', updateTooltipPosition);
+                
+                provincesGroup.appendChild(provinceElement);
+            });
+        }
+
+        function createPathFromPoints(points) {
+            if (points.length === 0) return '';
+            
+            let pathData = `M ${points[0].x} ${points[0].y}`;
+            
+            for (let i = 1; i < points.length; i++) {
+                pathData += ` L ${points[i].x} ${points[i].y}`;
+            }
+            
+            pathData += ' Z'; // Cerrar el path
+            return pathData;
+        }
+
+        function selectProvince(provinceName) {
+            document.querySelectorAll('.province').forEach(p => p.classList.remove('selected'));
+            
+            const provinceElement = document.querySelector(`[data-province="${provinceName}"]`);
+            if (provinceElement) {
+                provinceElement.classList.add('selected');
+                selectedProvince = provinceName;
+                displayProvinceInfo(provincesData[provinceName]);
+            }
+        }
+
+        function displayProvinceInfo(data) {
+            if (!data) return;
+            
+            const regionClass = `region-${data.region.toLowerCase().replace(' ', '-')}`;
+            
+            document.getElementById('provinceInfo').innerHTML = `
+                <h2>
+                    <div class="province-flag"></div>
+                    ${data.name}
+                    <span class="region-badge ${regionClass}">${data.region}</span>
+                </h2>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">🏙️</span>Capital:</strong> ${data.capital}
+                </div>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">📏</span>Área:</strong> ${data.area}
+                </div>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">👥</span>Población:</strong> ${data.population}
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number">${data.cantones}</div>
+                        <div class="label">Cantones</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">${data.parroquias}</div>
+                        <div class="label">Parroquias</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">📅</span>Creación:</strong> ${data.created}
+                </div>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">💼</span>Economía:</strong> ${data.economy}
+                </div>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">✈️</span>Aeropuertos:</strong> ${data.airports}
+                </div>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">🚢</span>Puertos:</strong> ${data.ports}
+                </div>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">🎓</span>Universidades:</strong> ${data.universities}
+                </div>
+                
+                <div class="info-item">
+                    <strong><span class="emoji">🌡️</span>Clima:</strong> ${data.climate}
+                </div>
+                
+                <div class="coordinates-display">
+                    <strong>🗺️ Coordenadas digitalizadas:</strong><br>
+                    ${provincesCoordinates[data.name] ? 
+                        provincesCoordinates[data.name].slice(0, 5).map((point, index) => 
+                            `${index + 1}. (${point.x}, ${point.y})`
+                        ).join('<br>') + (provincesCoordinates[data.name].length > 5 ? '<br>...' : '')
+                        : 'No disponibles'
+                    }
+                </div>
+            `;
+        }
+
+        function setupEventListeners() {
+            searchBox.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                
+                if (searchTerm.length === 0) return;
+                
+                const matchingProvince = Object.keys(provincesData).find(provinceName => 
+                    provinceName.toLowerCase().includes(searchTerm) ||
+                    provincesData[provinceName].capital.toLowerCase().includes(searchTerm)
+                );
+                
+                if (matchingProvince) {
+                    selectProvince(matchingProvince);
+                    document.querySelectorAll('.province').forEach(p => p.classList.remove('search-highlight'));
+                    const element = document.querySelector(`[data-province="${matchingProvince}"]`);
+                    if (element) {
+                        element.classList.add('search-highlight');
+                    }
+                }
+            });
+
+            searchBox.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    e.target.value = '';
+                    document.querySelectorAll('.province').forEach(p => {
+                        p.classList.remove('search-highlight', 'selected');
+                    });
+                    selectedProvince = null;
+                    showDefaultMessage();
+                }
+            });
+        }
+
+        function showTooltip(event, provinceName) {
+            const data = provincesData[provinceName];
+            if (data) {
+                tooltip.innerHTML = `
+                    <strong>${data.name}</strong><br>
+                    Capital: ${data.capital}<br>
+                    Región: ${data.region}
+                `;
+                tooltip.style.opacity = '1';
+                updateTooltipPosition(event);
+            }
+        }
+
+        function updateTooltipPosition(event) {
+            tooltip.style.left = (event.pageX + 10) + 'px';
+            tooltip.style.top = (event.pageY - 10) + 'px';
+        }
+
+        function hideTooltip() {
+            tooltip.style.opacity = '0';
+        }
+
+        function showDefaultMessage() {
+            document.getElementById('provinceInfo').innerHTML = `
+                <div class="default-message">
+                    <h2>Información Geopolítica</h2>
+                    <p>Selecciona una provincia en el mapa para ver su información detallada</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="number">24</div>
+                            <div class="label">Provincias</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">221</div>
+                            <div class="label">Cantones</div>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 20px; font-size: 14px;">
+                        El Ecuador está dividido en 24 provincias distribuidas en 4 regiones naturales: 
+                        Costa, Sierra, Oriente y Galápagos (Insular).
+                    </p>
+                    
+                    <p style="margin-top: 15px; font-size: 13px; color: #666;">
+                        Este mapa utiliza coordenadas precisas digitalizadas para mayor exactitud geográfica.
+                    </p>
+                </div>
+            `;
+        }
+
+        function addEntranceAnimation() {
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+            
+            header.style.opacity = '0';
+            header.style.transform = 'translateY(-30px)';
+            mainContent.style.opacity = '0';
+            mainContent.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                header.style.transition = 'all 0.8s ease';
+                header.style.opacity = '1';
+                header.style.transform = 'translateY(0)';
+                
+                setTimeout(() => {
+                    mainContent.style.transition = 'all 0.8s ease';
+                    mainContent.style.opacity = '1';
+                    mainContent.style.transform = 'translateY(0)';
+                    
+                    setTimeout(animateProvinces, 500);
+                }, 300);
+            }, 100);
+        }
+
+        function animateProvinces() {
+            const provinces = document.querySelectorAll('.province');
+            provinces.forEach((province, index) => {
+                province.style.opacity = '0';
+                province.style.transform = 'scale(0.8)';
+                
+                setTimeout(() => {
+                    province.style.transition = 'all 0.5s ease';
+                    province.style.opacity = '0.8';
+                    province.style.transform = 'scale(1)';
+                }, index * 50);
+            });
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if ((event.ctrlKey || event.metaKey) && event.key === 'f') {
+                event.preventDefault();
+                searchBox.focus();
+            }
+            
+            if (event.key === 'Escape' && selectedProvince) {
+                document.querySelectorAll('.province').forEach(p => p.classList.remove('selected'));
+                selectedProvince = null;
+                showDefaultMessage();
+            }
+        });
+
+        setTimeout(() => {
+            document.querySelectorAll('.province').forEach(province => {
+                province.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('selected')) {
+                        this.style.transformOrigin = 'center';
+                        this.style.transform = 'scale(1.02)';
+                    }
+                });
+                
+                province.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('selected')) {
+                        this.style.transform = 'scale(1)';
+                    }
+                });
+            });
+        }, 2000);
+    </script>
+</body>
+</html>
